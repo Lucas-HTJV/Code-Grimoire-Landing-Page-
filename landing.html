@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Code Grimoire</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600;700&family=IM+Fell+English:ital@0;1&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="landing.css">
+</head>
+<body>
+
+<body>
+
+<!-- Custom Cursor -->
+<div id="cursor"></div>
+<canvas id="code-rain-canvas"></canvas>
+<button id="theme-toggle" title="Mudar para modo claro">🌙</button>
+<div id="cursor-dot"></div>
+
+<!-- Background Runes -->
+<div class="rune-bg" style="top:15%;left:5%">ᚱ</div>
+<div class="rune-bg" style="top:60%;right:8%;animation-delay:-5s">ᚷ</div>
+<div class="rune-bg" style="top:35%;right:3%;animation-delay:-10s;font-size:5rem">ᛟ</div>
+<div class="rune-bg" style="bottom:20%;left:12%;animation-delay:-7s;font-size:6rem">ᚦ</div>
+
+<!-- Three.js Canvas -->
+<canvas id="canvas-hero"></canvas>
+
+<!-- Particles Canvas -->
+<canvas id="particles-canvas"></canvas>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Code <span>Grimoire</span></div>
+  <ul class="nav-links">
+    <li><a href="#languages">Grimórios</a></li>
+    <li><a href="#gamification">Progressão</a></li>
+    <li><a href="#titles">Títulos</a></li>
+    <li><a href="#cta">Comunidade</a></li>
+  </ul>
+  <button class="nav-cta" onmouseenter="cursorHover(true)" onmouseleave="cursorHover(false)">Inscrever-se</button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="corner-ornament tl"></div>
+  <div class="corner-ornament tr"></div>
+  <div class="corner-ornament bl"></div>
+  <div class="corner-ornament br"></div>
+
+  <p class="hero-eyebrow">O Repositório dos Magos do Código</p>
+  <h1 class="hero-title">
+    <span class="word-code">Code</span>
+    <span class="word-grimoire">Grimoire</span>
+  </h1>
+  <div class="hero-rune-divider">✦ ᚱ ✦ ᚷ ✦ ᛟ ✦</div>
+  <p class="hero-subtitle">
+    Onde cada linha de código é um feitiço.<br>
+    Aprenda, crie, evolua — do aprendiz ao Arquimago.
+  </p>
+  <div class="hero-buttons">
+    <button class="btn-primary" onmouseenter="cursorHover(true)" onmouseleave="cursorHover(false)">
+      ✦ Abrir o Grimório
+    </button>
+    <button class="btn-secondary" onmouseenter="cursorHover(true)" onmouseleave="cursorHover(false)">
+      Ver Manifesto
+    </button>
+  </div>
+  <div class="scroll-indicator">
+    <div class="scroll-line"></div>
+    <span>Descer</span>
+  </div>
+</section>
+
+<!-- LANGUAGES -->
+<section id="languages">
+  <div class="section-header reveal">
+    <p class="section-label">// Os Tomos do Saber</p>
+    <h2 class="section-title">Os <span>Grimórios</span> das Linguagens</h2>
+    <div class="ornament">✦</div>
+    <p class="section-desc">Cada linguagem é um tomo sagrado.<br>Domine-as e ascenda ao poder supremo.</p>
+  </div>
+
+  <div class="languages-grid">
+    <div class="lang-card reveal" style="--card-glow:rgba(240,100,40,0.1);--card-border:rgba(240,100,40,0.5);--card-shadow:rgba(240,100,40,0.15)">
+      <div class="lang-corner"></div>
+      <span class="lang-icon">🔥</span>
+      <div class="lang-name">HTML</div>
+      <div class="lang-level">✦ Tomo I ✦</div>
+    </div>
+    <div class="lang-card reveal" style="--card-glow:rgba(79,209,217,0.1);--card-border:rgba(79,209,217,0.5);--card-shadow:rgba(79,209,217,0.15)">
+      <div class="lang-corner"></div>
+      <span class="lang-icon">💎</span>
+      <div class="lang-name">CSS</div>
+      <div class="lang-level">✦ Tomo II ✦</div>
+    </div>
+    <div class="lang-card reveal" style="--card-glow:rgba(240,192,64,0.1);--card-border:rgba(240,192,64,0.5);--card-shadow:rgba(240,192,64,0.15)">
+      <div class="lang-corner"></div>
+      <span class="lang-icon">⚡</span>
+      <div class="lang-name">JavaScript</div>
+      <div class="lang-level">✦ Tomo III ✦</div>
+    </div>
+    <div class="lang-card reveal" style="--card-glow:rgba(49,120,198,0.1);--card-border:rgba(49,120,198,0.5);--card-shadow:rgba(49,120,198,0.15)">
+      <div class="lang-corner"></div>
+      <span class="lang-icon">🔷</span>
+      <div class="lang-name">TypeScript</div>
+      <div class="lang-level">✦ Tomo IV ✦</div>
+    </div>
+    <div class="lang-card reveal" style="--card-glow:rgba(97,218,251,0.1);--card-border:rgba(97,218,251,0.5);--card-shadow:rgba(97,218,251,0.15)">
+      <div class="lang-corner"></div>
+      <span class="lang-icon">⚛️</span>
+      <div class="lang-name">React</div>
+      <div class="lang-level">✦ Tomo V ✦</div>
+    </div>
+    <div class="lang-card reveal" style="--card-glow:rgba(55,178,77,0.1);--card-border:rgba(55,178,77,0.5);--card-shadow:rgba(55,178,77,0.15)">
+      <div class="lang-corner"></div>
+      <span class="lang-icon">🐍</span>
+      <div class="lang-name">Python</div>
+      <div class="lang-level">✦ Tomo VI ✦</div>
+    </div>
+    <div class="lang-card reveal" style="--card-glow:rgba(104,33,122,0.1);--card-border:rgba(176,127,255,0.5);--card-shadow:rgba(176,127,255,0.15)">
+      <div class="lang-corner"></div>
+      <span class="lang-icon">🔮</span>
+      <div class="lang-name">C#</div>
+      <div class="lang-level">✦ Tomo VII ✦</div>
+    </div>
+    <div class="lang-card reveal" style="--card-glow:rgba(200,50,50,0.1);--card-border:rgba(200,50,50,0.5);--card-shadow:rgba(200,50,50,0.15)">
+      <div class="lang-corner"></div>
+      <span class="lang-icon">⚔️</span>
+      <div class="lang-name">C / C++</div>
+      <div class="lang-level">✦ Tomo VIII ✦</div>
+    </div>
+    <div class="lang-card reveal" style="--card-glow:rgba(234,92,0,0.1);--card-border:rgba(234,92,0,0.5);--card-shadow:rgba(234,92,0,0.15)">
+      <div class="lang-corner"></div>
+      <span class="lang-icon">☕</span>
+      <div class="lang-name">Java</div>
+      <div class="lang-level">✦ Tomo IX ✦</div>
+    </div>
+    <div class="lang-card reveal" style="--card-glow:rgba(119,123,180,0.1);--card-border:rgba(119,123,180,0.5);--card-shadow:rgba(119,123,180,0.15)">
+      <div class="lang-corner"></div>
+      <span class="lang-icon">🐘</span>
+      <div class="lang-name">PHP</div>
+      <div class="lang-level">✦ Tomo X ✦</div>
+    </div>
+    <div class="lang-card reveal" style="--card-glow:rgba(68,153,68,0.1);--card-border:rgba(68,153,68,0.5);--card-shadow:rgba(68,153,68,0.15)">
+      <div class="lang-corner"></div>
+      <span class="lang-icon">🌿</span>
+      <div class="lang-name">Node.js</div>
+      <div class="lang-level">✦ Tomo XI ✦</div>
+    </div>
+    <div class="lang-card reveal" style="--card-glow:rgba(201,168,76,0.06);--card-border:rgba(201,168,76,0.25);--card-shadow:rgba(201,168,76,0.08)">
+      <div class="lang-corner"></div>
+      <span class="lang-icon">📜</span>
+      <div class="lang-name">+ Mais</div>
+      <div class="lang-level">Em Breve...</div>
+    </div>
+  </div>
+</section>
+
+<!-- GAMIFICATION -->
+<section id="gamification">
+  <div class="section-header reveal">
+    <p class="section-label">// Sistema de Progressão</p>
+    <h2 class="section-title">A Arte da <span>Ascensão</span></h2>
+    <div class="ornament">✦</div>
+    <p class="section-desc">Cada projeto lançado alimenta seu poder.<br>Cada linguagem tem sua própria jornada.</p>
+  </div>
+
+  <div class="features-grid">
+    <div class="feature-card reveal">
+      <span class="feature-number">I</span>
+      <span class="feature-icon">⚡</span>
+      <div class="feature-title">XP por Projeto</div>
+      <p class="feature-text">Cada Grimório que você lança ao mundo gera XP. Tamanho, complexidade e múltiplas linguagens são ponderados com precisão arcana.</p>
+    </div>
+    <div class="feature-card reveal">
+      <span class="feature-number">II</span>
+      <span class="feature-icon">🏆</span>
+      <div class="feature-title">Níveis Infinitos</div>
+      <p class="feature-text">Não existe teto. Cada linguagem tem sua própria progressão — do Nível 1 ao infinito. Sua jornada nunca termina, Arquimago.</p>
+    </div>
+    <div class="feature-card reveal">
+      <span class="feature-number">III</span>
+      <span class="feature-icon">🎯</span>
+      <div class="feature-title">XP Proporcional</div>
+      <p class="feature-text">Um projeto com JS + CSS + HTML distribui XP entre as três linguagens proporcionalmente. Cada tomo recebe o que é seu de direito.</p>
+    </div>
+    <div class="feature-card reveal">
+      <span class="feature-number">IV</span>
+      <span class="feature-icon">🏅</span>
+      <div class="feature-title">Badges & Conquistas</div>
+      <p class="feature-text">Primeiro Grimório. Mestre Multilíngue. Guardião da Estante. Conquiste insígnias que provam sua maestria ao mundo.</p>
+    </div>
+    <div class="feature-card reveal">
+      <span class="feature-number">V</span>
+      <span class="feature-icon">👤</span>
+      <div class="feature-title">Perfil Público</div>
+      <p class="feature-text">Seu perfil é sua identidade no mundo arcano. Exibe linguagens dominadas, títulos conquistados e seu nickname mágico.</p>
+    </div>
+    <div class="feature-card reveal">
+      <span class="feature-number">VI</span>
+      <span class="feature-icon">🌐</span>
+      <div class="feature-title">Multilíngue</div>
+      <p class="feature-text">Construído do zero para o mundo. PT-BR como idioma da fundação, com estrutura pronta para todas as línguas do reino.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TITLES -->
+<section id="titles">
+  <div class="section-header reveal">
+    <p class="section-label">// Hierarquia Arcana</p>
+    <h2 class="section-title">Os <span>Títulos</span> do Grimório</h2>
+    <div class="ornament">✦</div>
+    <p class="section-desc">Cada linguagem tem sua própria escala de poder.<br>Qual será o seu título?</p>
+  </div>
+
+  <div class="titles-track reveal">
+    <div class="title-card">
+      <div class="title-level">Nível 1–9</div>
+      <div class="title-name">Aprendiz</div>
+      <div class="title-sub">Os primeiros feitiços</div>
+    </div>
+    <div class="title-card">
+      <div class="title-level">Nível 10</div>
+      <div class="title-name">Conhecedor</div>
+      <div class="title-sub">A linguagem revela seus segredos</div>
+    </div>
+    <div class="title-card">
+      <div class="title-level">Nível 20</div>
+      <div class="title-name">Adepto</div>
+      <div class="title-sub">A magia flui com naturalidade</div>
+    </div>
+    <div class="title-card">
+      <div class="title-level">Nível 30</div>
+      <div class="title-name">Especialista</div>
+      <div class="title-sub">O domínio é inegável</div>
+    </div>
+    <div class="title-card">
+      <div class="title-level">Nível 50</div>
+      <div class="title-name">Mestre</div>
+      <div class="title-sub">Outros vêm buscar sabedoria</div>
+    </div>
+    <div class="title-card">
+      <div class="title-level">Nível 75</div>
+      <div class="title-name">Arcanista</div>
+      <div class="title-sub">Os segredos profundos são seus</div>
+    </div>
+    <div class="title-card legendary">
+      <div class="title-level">Nível 100</div>
+      <div class="title-name">Arquimago</div>
+      <div class="title-sub">O topo da pirâmide arcana</div>
+    </div>
+    <div class="title-card legendary">
+      <div class="title-level">Nível 150+</div>
+      <div class="title-name">Guardião</div>
+      <div class="title-sub">do Grimório da Linguagem</div>
+    </div>
+    <div class="title-card legendary">
+      <div class="title-level">Nível 300+</div>
+      <div class="title-name">Entidade</div>
+      <div class="title-sub">do Código — Lendário</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="cta-glow-ring"></div>
+  <div class="reveal">
+    <p class="section-label">// Sua Jornada Começa Agora</p>
+    <h2 class="cta-title">
+      Abra seu<br>
+      <span>Grimório</span>
+    </h2>
+    <p class="cta-sub">Junte-se aos magos do código.<br>Sua lenda ainda não foi escrita.</p>
+    <div class="hero-buttons" style="justify-content:center">
+      <button class="btn-primary" onmouseenter="cursorHover(true)" onmouseleave="cursorHover(false)">
+        ✦ Criar Conta Grátis
+      </button>
+    </div>
+    <div style="margin-top:3rem">
+      <p style="font-family:'JetBrains Mono',monospace;font-size:0.65rem;letter-spacing:0.3em;color:rgba(245,230,200,0.2)">
+        LOGIN COM: EMAIL ✦ GOOGLE ✦ GITHUB
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Code Grimoire</div>
+  <div class="footer-rune">ᚱ ᚷ ᛟ ᚦ</div>
+  <div class="footer-copy">© 2025 Code Grimoire — Todos os direitos arcanos reservados</div>
+</footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="landing.js"></script>
+</body>
+</html>
